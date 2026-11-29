@@ -1,0 +1,12 @@
+# generated database (the script rebuilds it)
+vehicle.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
