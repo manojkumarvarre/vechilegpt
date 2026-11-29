@@ -30,8 +30,21 @@ My first version let the 1.5B model write the SQL itself. In my test, 2 of 4 ans
 | Unusual wording (model fallback) | about 4 s, including model start-up |
 | Test questions answered correctly | 6 of 6 (my own test set, simulated data) |
 
-![Script output](images/output.png)
-![Model memory](images/ollama-ps.png)
+Example output (excerpt):
+
+Q: Has energy use per km increased in the last 7 days compared to before?
+Routed by: rule -> energy_trend
+A: Energy use per km increased by 26.0% in the last 7 days (188.3 vs 149.5 Wh/km before).
+Time -> route: 0.00s | search: 0.001s | TOTAL: 0.00s
+
+Q: How hot did the battery get recently?
+Routed by: SLM -> max_temp
+A: Highest battery temperature was 65.5 C, recorded at 2026-10-29 18:59:00.
+Time -> route: 4.10s | search: 0.001s | TOTAL: 4.11s
+
+Memory check (ollama ps):
+NAME            SIZE      PROCESSOR    CONTEXT
+qwen2.5:1.5b    1.1 GB    100% CPU     2048
 
 ## Limitations
 - Simulated data only; no real CAN, SOME/IP, Android VHAL, QNX or camera input.
@@ -51,7 +64,7 @@ My first version let the 1.5B model write the SQL itself. In my test, 2 of 4 ans
 - Replace keyword rules with a better lightweight router and test on a larger question set.
 
 ## What I learned
-_(Write this section yourself: 3 or 4 sentences on what you learned about on-device AI, databases, and testing.)_
+i have learned using the Ai tools efficiently for our daily purposes and making the real world problems looks easier to solve
 
 ## Note on AI assistance
 The script was written with help from an AI assistant (Claude). I ran it, tested it, and edited it.
